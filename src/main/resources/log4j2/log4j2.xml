@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    Configuration: 로그 설정의 최상위 요소
+    status 속성을 설정할 수 있고 log4j2 내부 이벤트에 대한 로그 레벨을 설정할 수 있다.
+    애플리케이션 실행과 관련된 로그에는 영향을 끼치지 않는다.
+ -->
+<Configuration status="INFO">
+
+    <!-- Properties: 설정 파일 내부에서 사용할 변수 / name 속성 값을 설정 파일 내부에서 key로 사용하여 쉽게 재사용 가능 -->\
+    <!-- %d{HH:mm:ss.SSS}: 타임스태프
+                     [%p]: 로그 레벨 DEBUG/INFO/WARN/ERROR
+                [%10.50t]: 스레드 이름 / 최소 너비10, 최대 너비 50
+              %-1.50c{1.}: 로그 이벤트가 발생한 로그 명 / c{1.} = 패키지 이름 없이 클래스 이름만 / -1.50 = 최소 너비 1, 최대 너비 50(왼쪽 정렬)
+                  %-1.20M: 로그 이벤트가 발생한 메서드 명 / -1.20 = 최소 너비1, 최대 너비 20(왼쪽 정렬)
+                       %L: 로그 이벤트가 발생한 소스 코드의 줄번호
+                       %m: 로그 메세지
+                       %n: 줄 구분 기호
+                      %ex: 예외 스택 트레이스 출력 / 없으면 출력 안됨
+     -->
+
+    <Properties>
+        <!-- 기본 로그 패턴 -->
+        <Property name="LOG_PATTERN">[시간: {%d{yyyy/MM/dd HH:mm:ss,SSS}}]  [로그레벨: %highlight{%p}{FATAL=bg_red, ERROR=red, INFO=green, DEBUG=blue}] --- [스레드 명: %10.50t] [클래스명: %-1.50c{1.}] [메서드 명: %-1.20M] [%L - Line][Trace: %ex] [로그 메세지: %m] \n</Property>
+        <!-- LogPath -->
+        <Property name="log-path">./logs</Property>
+        <!-- 쿼리문 로그 -->
+        <Property name="SQL_LOG_PATTERN">\n\n ======= [시간: {%d{yyyy/MM/dd HH:mm:ss,SSS}}] [쿼리문: %highlight{%p}{FATAL=bg_red, ERROR=red, WARN=yellow, INFO=blue, DEBUG=green, TRACE=cyan}] ======= \n %m \n\n</Property>
+        <!-- 쿼리 값 -->
+        <Property name="SQL_RESULT_LOG_PATTERN">\n\n ======= [시간: {%d{yyyy/MM/dd HH:mm:ss,SSS}] [쿼리값: %highlight{%p}{FATAL=bg_red, ERROR=red, WARN=yellow, INFO=blue, DEBUG=green, TRACE=cyan}] ======= \n %m \n\n</Property>
+    </Properties>
+
+    <!-- Appender, Layout 설정 -->
+    <!--
+        Appenders: 로그를 어디로 보낼지, 어떻게 처리할지 정의 하는 곳, 사용가 가능한 속성이 많다.
+                   보통 콘솔 확인을 위한 ConsoleAppender, 파일 저장을 위한 RollingFileAppender를 많이 사용
+    PatternLayout: pattern 속성의 값 형태로 로그를 생성
+    -->
+    <Appenders>
+        <!-- 일반 로그 -->
+        <Console name="console" target="SYSTEM_OUT">
+            <PatternLayout pattern="${LOG_PATTERN}" charset="UTF-8"/>
+        </Console>
+        <!-- SQL 쿼리문 콘솔 -->
+        <Console name="SQLConsole" target="SYSTEM_OUT">
+            <PatternLayout pattern="${SQL_LOG_PATTERN}" charset="UTF-8"/>
+        </Console>
+        <!-- SQL 쿼리 값 콘솔 -->
+        <Console name="SQLResultConsole" target="SYSTEM_OUT">
+            <PatternLayout pattern="${SQL_RESULT_LOG_PATTERN}" charset="UTF-8"/>
+        </Console>
+
+        <!-- File Appender: 로그를 파일에 저장 -->
+<!--        <File name="fileLogger" fileName="${log-path}/app.log">
+            <PatternLayout pattern="${LOG_PATTERN}"/>
+        </File>-->
+
+        <!-- Rolling File Appender: 로그를 롤링하여 파일에 저장 -->
+        <RollingFile name="RollingFileAppender" fileName="${log-path}/app.log" filePattern="${log-path}/app-%d{yyyy-MM-dd}-%i.log">
+            <PatternLayout pattern="${LOG_PATTERN}" charset="UTF-8"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="30MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="30"/>
+        </RollingFile>
+
+        <!-- SQL 문 로그 파일에 저장 -->
+        <RollingFile name="SQLRollingFileAppender" fileName="${log-path}/app.log" filePattern="${log-path}/app-%d{yyyy-MM-dd}-%i.log">
+            <PatternLayout pattern="${SQL_LOG_PATTERN}" charset="UTF-8"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="30MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="30"/>
+        </RollingFile>
+
+        <!-- SQL 문 결과 값 로그 파일에 저장 -->
+        <RollingFile name="SQLResultRollingFileAppender" fileName="${log-path}/app.log" filePattern="${log-path}/app-%d{yyyy-MM-dd}-%i.log">
+            <PatternLayout pattern="${SQL_RESULT_LOG_PATTERN}" charset="UTF-8"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>
+                <SizeBasedTriggeringPolicy size="30MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="30"/>
+        </RollingFile>
+
+        <!-- Access Log Rolling File Appender -->
+<!--        <RollingFile name="AccessLogAppender" fileName="${log-path}/tomcat/access/access.log"-->
+<!--                     filePattern="${log-path}/tomcat/access/access-%d{yyyy-MM-dd}-%i.log">-->
+<!--            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %m%n"/>-->
+<!--            <Policies>-->
+<!--                <TimeBasedTriggeringPolicy interval="1" modulate="true"/>-->
+<!--                <SizeBasedTriggeringPolicy size="30MB"/>-->
+<!--            </Policies>-->
+<!--            <DefaultRolloverStrategy max="30"/>-->
+<!--        </RollingFile>-->
+
+    </Appenders>
+
+    <!-- Logger 설정 -->
+    <!--
+        Loggers: 로그를 찍을 곳과 그 내용을 정의하는 곳
+                 자식요소로 Root와 Logger가 있고, 이들의 속성으로는 대표적으로 name과 level이 있다.
+                 name 속성의 값으로는 로깅을 희망하는 패키지를 입력하고, level에는 원하는 로깅 레벨을 입력
+    -->
+    <Loggers>
+        <Root level="INFO">
+            <AppenderRef ref="console"/>
+            <AppenderRef ref="RollingFileAppender"/>
+<!--            <AppenderRef ref="AccessLogAppender"/>-->
+        </Root>
+        <Logger name="org.daeng2go.daeng2go_server" level="INFO" additivity="false" >
+            <AppenderRef ref="console"/>
+            <AppenderRef ref="RollingFileAppender"/>
+        </Logger>
+
+        <Logger name="org.springframework" level="INFO" additivity="true">
+            <AppenderRef ref="console"/>
+            <AppenderRef ref="RollingFileAppender"/>
+        </Logger>
+
+<!--        <Logger name="org.apache.catalina.accesslog" level="INFO" additivity="true">-->
+<!--            <AppenderRef ref="AccessLogAppender"/>-->
+<!--        </Logger>-->
+
+
+
+        <!-- jdbc logger -->
+        <Logger name="jdbc.sqltiming" level="INFO" additivity="false">
+            <AppenderRef ref="SQLConsole"/>
+            <AppenderRef ref="SQLRollingFileAppender"/>
+        </Logger>
+
+        <Logger name="jdbc.resultsettable" level="OFF" additivity="false">
+            <AppenderRef ref="SQLResultConsole"/>
+            <AppenderRef ref="SQLResultRollingFileAppender"/>
+        </Logger>
+
+        <Logger name="jdbc.sqlonly" level="OFF" additivity="false">
+            <AppenderRef ref="console"/>
+            <AppenderRef ref="RollingFileAppender"/>
+        </Logger>
+
+        <Logger name="jdbc.audit" level="OFF" additivity="false">
+            <AppenderRef ref="console"/>
+            <AppenderRef ref="RollingFileAppender"/>
+        </Logger>
+
+        <Logger name="jdbc.resultset" level="OFF" additivity="false">
+            <AppenderRef ref="console"/>
+            <AppenderRef ref="RollingFileAppender"/>
+        </Logger>
+
+        <Logger name="jdbc.connection" level="OFF" additivity="false">
+            <AppenderRef ref="console"/>
+            <AppenderRef ref="RollingFileAppender"/>
+        </Logger>
+
+    </Loggers>
+
+</Configuration>

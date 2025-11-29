@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+    <!-- Mybatis 관련 설정 작성하기 * 아래 순서 중요, 바뀌면 안됨! -->
+
+    <!-- SqlSessionTemplate 관련 설정 -->
+    <settings>
+        <setting name="logImpl" value="LOG4J2" /> <!-- 또는 SLF4J, LOG4J 등 다른 로깅 라이브러리 선택 -->
+        <setting name="jdbcTypeForNull" value="NULL"/> <!-- Null 값 들어왔을때 기본 값 설정 / 이거 설정안하면 마이바티스는 오류 발생시킴 -->
+        <setting name="mapUnderscoreToCamelCase" value="true"/> <!-- "_" 언더스코어 같은 db랑 매핑을 자동으로 해주는 기능 -->
+    </settings>
+
+    <typeAliases>
+        <!-- Members -->
+        <typeAlias type="org.daeng2go.daeng2go_server.members.domain.Members" alias="Members"/>
+
+        <!-- Identity -->
+        <typeAlias type="org.daeng2go.daeng2go_server.identity.domain.Identity" alias="Identity"/>
+
+        <!-- Breed -->
+        <typeAlias type="org.daeng2go.daeng2go_server.breeds.domain.Breeds" alias="Breeds"/>
+
+        <!-- BreedImages -->
+        <typeAlias type="org.daeng2go.daeng2go_server.breeds.domain.BreedImages" alias="BreedImages"/>
+
+        <!-- Banners -->
+        <typeAlias type="org.daeng2go.daeng2go_server.banner.domain.Banners" alias="Banners"/>
+
+        <!-- BannerImages -->
+        <typeAlias type="org.daeng2go.daeng2go_server.banner.domain.BannerImages" alias="BannerImages"/>
+
+        <!-- Saju -->
+        <typeAlias type="org.daeng2go.daeng2go_server.saju.domain.Saju" alias="Saju"/>
+
+        <!-- Manse -->
+        <typeAlias type="org.daeng2go.daeng2go_server.manse.domain.Manse" alias="Manse"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.manse.domain.ManseRes" alias="ManseRes"/>
+
+        <!-- Mbti -->
+        <typeAlias type="org.daeng2go.daeng2go_server.mbti.domain.PetsMbtiInfo" alias="PetsMbtiInfo"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.mbti.domain.PetsMbti" alias="PetsMbti"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.mbti.dto.PetsMbtiDTO" alias="PetsMbtiDTO"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.mbti.domain.MembersMbtiInfo" alias="MembersMbtiInfo"/>
+
+        <!-- pets -->
+        <typeAlias type="org.daeng2go.daeng2go_server.pets.domain.Pets" alias="Pets"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.pets.dto.PetsDTO" alias="PetsDTO"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.pets.domain.PetsImages" alias="PetsImages"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.pets.domain.PetsMixed" alias="PetsMixed"/>
+
+        <!-- inquiries -->
+        <typeAlias type="org.daeng2go.daeng2go_server.inquiries.domain.Inquiries" alias="Inquiries"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.inquiries.domain.InquiryImages" alias="InquiryImages"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.inquiries.domain.InquiryResponse" alias="InquiryResponse"/>
+
+        <!-- compatibility -->
+        <typeAlias type="org.daeng2go.daeng2go_server.compatibility.domain.Compatibility" alias="Compatibility"/>
+
+        <!-- fortune -->
+        <typeAlias type="org.daeng2go.daeng2go_server.fortune.dto.FortuneDTO" alias="FortuneDTO"/>
+
+        <!-- Hashtag  -->
+        <typeAlias type="org.daeng2go.daeng2go_server.breeds.domain.Hashtag" alias="Hashtag"/>
+
+        <!-- HashtagStorage  -->
+        <typeAlias type="org.daeng2go.daeng2go_server.breeds.domain.HashtagStorage" alias="HashtagStorage"/>
+
+        <!-- Mileage -->
+        <typeAlias type="org.daeng2go.daeng2go_server.mileage.domain.Mileage" alias="Mileage"/>
+
+        <!-- PagingDTO (검색 전용이라서 도메인이 아닌 DTO 객체임) -->
+        <typeAlias type="org.daeng2go.daeng2go_server.common.paging.dto.PagingDTO" alias="PagingDTO"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.breeds.dto.BreedSearchDTO" alias="BreedSearchDTO"/>
+
+        <!-- fireBase DeviceInfo-->
+        <typeAlias type="org.daeng2go.daeng2go_server.firebase.domain.DeviceInfo" alias="DeviceInfo"/>
+
+        <!-- walkDiary 산책일지 -->
+        <typeAlias type="org.daeng2go.daeng2go_server.walkdiary.domain.WalkDiary" alias="WalkDiary"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.walkdiary.domain.WalkDiaryImage" alias="WalkDiaryImage"/>
+
+        <!-- Magazine -->
+        <typeAlias type="org.daeng2go.daeng2go_server.magazine.dto.MagazineDTO" alias="MagazineDTO"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.magazine.domain.Magazine" alias="Magazine"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.magazine.dto.MagazineSearchDTO" alias="MagazineSearchDTO"/>
+        <!-- MagazineImages -->
+        <typeAlias type="org.daeng2go.daeng2go_server.magazine.dto.MagazineImagesDTO" alias="MagazineImagesDTO"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.magazine.domain.MagazineImages" alias="MagazineImages"/>
+
+        <!-- MagazineLike -->
+        <typeAlias type="org.daeng2go.daeng2go_server.magazine.dto.MagazineLikeDTO" alias="MagazineLikeDTO"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.magazine.domain.MagazineLike" alias="MagazineLike"/>
+
+        <!-- tags -->
+        <typeAlias type="org.daeng2go.daeng2go_server.tags.dto.TagsDTO" alias="TagsDTO"/>
+
+        <!-- ================================================================================================ -->
+        <!-- =================================== 이 밑에서부턴 관리자 전용 ===================================== -->
+        <!-- ================================================================================================ -->
+
+        <!-- tags -->
+        <typeAlias type="org.daeng2go.daeng2go_server.admintags.dto.AdminPopularTagsDTO" alias="AdminPopularTagsDTO"/>
+
+        <!-- AdminMembers -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminmembers.domain.AdminMembers" alias="AdminMembers"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.adminmbti.domain.AdminMembersMbtiInfo" alias="AdminMembersMbtiInfo"/>
+
+        <!-- Adminpets -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminpets.domain.AdminPets" alias="AdminPets"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.adminpets.domain.AdminPetsImages" alias="AdminPetsImages"/>
+
+        <!-- AdminInquiries -->
+        <typeAlias type="org.daeng2go.daeng2go_server.admininquiries.domain.AdminInquiriesList" alias="AdminInquiries"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.admininquiries.domain.AdminInquiryResponse" alias="AdminInquiryResponse"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.admininquiries.domain.AdminInquiryImages" alias="AdminInquiryImages"/>
+
+        <!-- AdminBreeds -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminbreeds.domain.AdminBreeds" alias="AdminBreeds"/>
+
+        <!-- AdminBreedImages -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminbreeds.domain.AdminBreedImages" alias="AdminBreedImages"/>
+
+        <!-- AdminBanners -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminbanners.domain.AdminBanners" alias="AdminBanners"/>
+
+        <!-- AdminBannerImages -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminbanners.domain.AdminBannerImages" alias="AdminBannerImages"/>
+
+        <!-- AdminHashtag -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminhashtag.domain.AdminHashtag" alias="AdminHashtag"/>
+
+        <!-- AdminHashtagStorage -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminhashtag.domain.AdminHashtagStorage" alias="AdminHashtagStorage"/>
+
+        <!-- AdminManagers -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminmanagers.domain.AdminManagers" alias="AdminManagers"/>
+
+        <!-- AdminPetsMbtiInfo -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminmbti.domain.AdminPetsMbtiInfo" alias="AdminPetsMbtiInfo"/>
+
+        <!-- AdminPetsMbti -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminmbti.domain.AdminPetsMbti" alias="AdminPetsMbti"/>
+
+        <!-- AdminNotice -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminnotice.domain.AdminNotice" alias="AdminNotice"/>
+
+        <!-- AdminNoticeImages -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminnotice.domain.AdminNoticeImages" alias="AdminNoticeImages"/>
+
+        <!-- walkDiary 산책일지 -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminwalkdiary.domain.AdminWalkDiary" alias="AdminWalkDiary"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.adminwalkdiary.domain.AdminWalkDiaryImage" alias="AdminWalkDiaryImage"/>
+
+        <!-- Menu -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminmenu.domain.Menu" alias="Menu"/>
+
+        <!-- CommonCode -->
+        <typeAlias type="org.daeng2go.daeng2go_server.commoncode.domain.CommonCode" alias="CommonCode"/>
+
+        <!-- Code -->
+        <typeAlias type="org.daeng2go.daeng2go_server.code.domain.Code" alias="Code"/>
+
+        <!-- FileDTO -->
+        <typeAlias type="org.daeng2go.daeng2go_server.aws.dto.FileDTO" alias="FileDTO"/>
+
+        <!-- AdminPagingDTO -->
+        <typeAlias type="org.daeng2go.daeng2go_server.admincommon.paging.dto.AdminPagingDTO" alias="AdminPagingDTO"/>
+
+        <!-- AdminPush -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminpush.domain.AdminFcmPush" alias="AdminFcmPush"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.adminpush.domain.AdminPushTarget" alias="AdminPushTarget"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.adminpush.domain.AdminDeviceInfo" alias="AdminDeviceInfo"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.adminpush.dto.AdminFcmPushDTO" alias="AdminFcmPushDTO"/>
+
+        <!-- AdminMagazine -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminmagazine.dto.AdminMagazineDTO" alias="AdminMagazineDTO"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.adminmagazine.domain.AdminMagazine" alias="AdminMagazine"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.adminmagazine.dto.AdminMagazineSearchDTO" alias="AdminMagazineSearchDTO"/>
+        <!-- AdminMagazineImages -->
+        <typeAlias type="org.daeng2go.daeng2go_server.adminmagazine.dto.AdminMagazineImagesDTO" alias="AdminMagazineImagesDTO"/>
+        <typeAlias type="org.daeng2go.daeng2go_server.adminmagazine.domain.AdminMagazineImages" alias="AdminMagazineImages"/>
+
+        <!-- Java Type-->
+        <typeAlias type="java.util.Map" alias="Map"/>
+        <typeAlias type="java.util.HashMap" alias="HashMap"/>
+        <typeAlias type="java.util.LinkedHashMap" alias="LinkedHashMap"/>
+        <typeAlias type="java.util.List" alias="List"/>
+        <typeAlias type="java.util.ArrayList" alias="ArrayList"/>
+
+
+
+    </typeAliases>
+
+    <!-- mapper 파일 위치 등록 -->
+    <mappers>
+        <package name="org.daeng2go.daeng2go_server"/>
+    </mappers>
+
+</configuration>
